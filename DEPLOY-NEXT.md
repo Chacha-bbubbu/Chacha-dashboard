@@ -23,6 +23,14 @@ git add -A && git commit -m "…" && git push origin main
 # 30~90초 뒤 https://chacha-bbubbu.github.io/Chacha-dashboard/ 반영 (CDN 캐시로 최대 10분 지연 가능)
 ```
 
+## 2026-12-16 03:00 추가 — '🎁 쌀먹 대장' 탭
+
+- 커밋: `6639291` 탭·장부 추가 → `abf81f7` 넓은 화면 2열·KPI 문구
+- 새 탭: `data-tab="ssalmeok"` · 섹션 `#sec-ssalmeok` · 데이터는 `index.html` 안 `SM_ITEMS` 배열(26건, 2026-12-16 확인 기준)
+- 기능: KPI 5개(총 수집·응모 완료·당첨·수상·오늘 마감·임박 3일) · 검색 · 필터 칩(전체/응모완료/바로신청/응모제작/오늘마감/본인확인/제외) · 정렬(우선순/상금순/마감순) · D-day 자동 계산
+- 검증: 라이브 페이지에서 탭 전환·필터(바로신청 8건, 응모완료 11건)·정렬(상금순 → 50만원 조세심판원 1위)·검색("커피" 4건) 확인 · 스크린샷 `downloads/dashboard-ssalmeok.png`, `downloads/dashboard-ssalmeok-done.png`
+- 장부를 고칠 때: `SM_ITEMS`에 `{t:제목, o:기관, d:'YYYY-MM-DD', s:'done|go|diy|hold|no|win', p:혜택, v:대표금액, u:링크, m:메모}` 형식으로 넣고 `git push`. `s:'win'`이 당첨·수상 KPI에 잡힙니다.
+
 ## 주의
 
 - 페이지의 KPI("가장 급한 마감 12/17")·D-day는 정적 값이라 날짜가 지나면 낡습니다. 정기 루틴(매일 14:00 경품 응모) 보고 때 함께 갱신하면 좋습니다.
