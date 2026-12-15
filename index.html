@@ -436,6 +436,7 @@
   .sm-sorts button[aria-pressed="true"]{color:var(--pink-deep);text-decoration:underline;text-underline-offset:4px}
   .sm-count{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 4px 10px;font-size:11.5px;color:var(--muted)}
   .sm-list{display:grid;gap:8px}
+  @media (min-width:980px){ .sm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
   .sm-item{display:flex;gap:11px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:var(--shadow-soft)}
   .sm-item .bar{flex:0 0 4px;border-radius:99px;background:#E7EAEF}
   .sm-item.done .bar{background:var(--mint)}
@@ -754,7 +755,7 @@
         <div class="sm-kpi"><p class="l">총 수집</p><p class="v" id="kTotal">0<small>건</small></p><p class="n">확인해서 올린 전체</p></div>
         <div class="sm-kpi"><p class="l">응모 완료</p><p class="v" id="kDone">0<small>건</small></p><p class="n">제출 끝난 건</p></div>
         <div class="sm-kpi"><p class="l">당첨·수상</p><p class="v" id="kWin">0<small>건</small></p><p class="n">결과가 온 건만</p></div>
-        <div class="sm-kpi"><p class="l">오늘 마감</p><p class="v" id="kToday">0<small>건</small></p><p class="n">아직 안 한 건</p></div>
+        <div class="sm-kpi"><p class="l">오늘 마감</p><p class="v" id="kToday">0<small>건</small></p><p class="n">미응모 기준</p></div>
         <div class="sm-kpi"><p class="l">임박 (3일 내)</p><p class="v" id="kSoon">0<small>건</small></p><p class="n">미응모 마감 임박</p></div>
       </div>
 
