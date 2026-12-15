@@ -1,41 +1,29 @@
-# 배포 남은 단계 (2026-12-16 00:5x 기준)
+# 배포 완료 기록 (2026-12-16 01:04 KST)
 
-`index.html`은 개인정보 제거·최신화를 마치고 아래 폴더에서 커밋까지 끝난 상태입니다.
+- **실제 접속 주소**: https://chacha-bbubbu.github.io/Chacha-dashboard/ (HTTP 200)
+  - ⚠️ 소문자 `…github.io/chacha-dashboard/`는 **404**. 저장소 이름이 `Chacha-dashboard`(대문자 C)로 만들어져 있어 대소문자를 맞춰야 열립니다.
+- 저장소: https://github.com/Chacha-bbubbu/Chacha-dashboard (공개, main, Pages: main / root, https_enforced)
+- 커밋: `4439f79` 초기 → `39846e5` 주소 표기 수정 → `7ac7f05` 카드 정렬 수정
+- 파일: `index.html`(공개용, 47KB), `README.md`
+- 검증: curl 200 · 브라우저 렌더링/탭 전환/할 일 추가·체크·삭제/메모 자동 저장·새로고침 후 유지 확인 · 스크린샷 `downloads/dashboard-live-top.png`, `-mid.png`, `-desk.png`
 
-- 폴더: `work/chacha-dashboard/` (git, main 브랜치, 커밋 `4439f79`)
-- 파일: `index.html` (42KB, 외부 의존성 없음), `README.md`
-
-## 막힌 지점 (GitHub 앱 권한)
+## Pages 활성화는 사용자가 직접 함 (앱 권한 밖)
 
 ```
-$ gh repo create chacha-dashboard --public --source=. --remote=origin --push
-GraphQL: Chacha-bbubbu does not have the correct permissions to execute `CreateRepository` (createRepository)
-
-$ gh api -X POST /user/repos -f name=chacha-dashboard -F private=false
-{"message":"Resource not accessible by integration","status":403}
+gh api -X POST repos/Chacha-bbubbu/chacha-dashboard/pages … → 403 Resource not accessible by integration
 ```
+→ 차차 님이 Settings → Pages 에서 `Deploy from a branch` / `main` / `/ (root)` 로 켬.
 
-→ Pickle의 GitHub 연결 토큰은 저장소 **생성** 권한이 없습니다(App 설치 권한 범위 밖). 우회하지 않았습니다.
-
-## 저장소가 준비된 뒤 실행할 명령
+## 나중에 내용을 고칠 때
 
 ```bash
-cd work/chacha-dashboard
-git remote add origin https://github.com/Chacha-bbubbu/chacha-dashboard.git   # 이미 있으면 생략
-git push -u origin main
-
-# GitHub Pages 활성화 (main 브랜치 root)
-gh api -X POST repos/Chacha-bbubbu/chacha-dashboard/pages \
-  -f 'source[branch]=main' -f 'source[path]=/'
-
-# 배포 상태 확인
-gh api repos/Chacha-bbubbu/chacha-dashboard/pages --jq '.status,.html_url'
-curl -s -o /dev/null -w '%{http_code}\n' https://chacha-bbubbu.github.io/chacha-dashboard/
+cd work/chacha-dashboard   # git 저장소, origin = https://github.com/Chacha-bbubbu/chacha-dashboard.git
+# index.html 수정 후
+git add -A && git commit -m "…" && git push origin main
+# 30~90초 뒤 https://chacha-bbubbu.github.io/Chacha-dashboard/ 반영 (CDN 캐시로 최대 10분 지연 가능)
 ```
 
-Pages API도 권한이 막히면 저장소 → Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `/ (root)` → Save (사용자 3클릭).
+## 주의
 
-## 배포 후 확인
-
-1. `curl` 200 확인 + 브라우저로 실제 렌더링·탭 전환·할 일 추가·메모 저장 동작 확인
-2. 대시보드의 `이 대시보드` 카드에 적힌 주소(`chacha-bbubbu.github.io/chacha-dashboard`)와 실제 주소가 같은지 확인
+- 페이지의 KPI("가장 급한 마감 12/17")·D-day는 정적 값이라 날짜가 지나면 낡습니다. 정기 루틴(매일 14:00 경품 응모) 보고 때 함께 갱신하면 좋습니다.
+- 공개 페이지이므로 이름·연락처·계정·기기 식별번호를 다시 넣지 마세요. `<meta name="robots" content="noindex, nofollow">` 로 검색 노출만 막아 둠(URL 접속은 그대로).
