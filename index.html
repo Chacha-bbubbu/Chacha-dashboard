@@ -112,6 +112,14 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
   @media (min-width:700px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px} }
+  @media (min-width:1000px){ .kpis{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  .kpi.rev{
+    grid-column:span 2;
+    background:linear-gradient(135deg,#FFF5F8 0%,#FFFBF5 100%);
+    border-color:#F6DCE6;
+  }
+  @media (min-width:1000px){ .kpi.rev{grid-column:auto} }
+  .kpi.rev .k-value{color:var(--pink-deep)}
   .kpi{
     background:#FBF8F4;
     border:1px solid var(--line-soft);
@@ -409,6 +417,8 @@
   .sm-sum b{color:var(--pink-deep);font-variant-numeric:tabular-nums}
   .sm-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
   @media (min-width:700px){ .sm-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} }
+  .sm-kpis.rev-kpis{margin-bottom:0}
+  @media (min-width:700px){ .sm-kpis.rev-kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
   .sm-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px 11px}
   .sm-kpi .l{font-size:10.5px;font-weight:650;color:var(--muted)}
   .sm-kpi .v{font-size:clamp(17px,3vw,21px);font-weight:800;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -465,6 +475,39 @@
   .sm-prize b{font-weight:750;color:var(--ink)}
   .sm-memo{margin-top:4px;font-size:11px;color:var(--muted);line-height:1.5}
   .sm-empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:12.5px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+
+  /* ── 수익 현황 ─────────────────────────── */
+  .rev-hero{
+    display:grid;gap:14px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 17px 15px;margin-bottom:14px;box-shadow:var(--shadow-soft);
+  }
+  @media (min-width:760px){
+    .rev-hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:center;gap:26px;padding:19px 22px}
+  }
+  .rev-hero .amt{
+    font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:-0.045em;
+    line-height:1.08;font-variant-numeric:tabular-nums;margin-top:3px;
+  }
+  .rev-hero .amt small{font-size:15px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .rev-hero .formula{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px}
+  .rev-hero .rows{border-top:1px solid var(--line-soft)}
+  .rev-bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:#F3EBE3;margin-top:4px}
+  .rev-bar i{display:block;height:100%}
+  .rev-bar i.a{background:linear-gradient(90deg,var(--pink),var(--coral))}
+  .rev-bar i.b{background:linear-gradient(90deg,#8FBFAA,#3F8F6B)}
+  .rev-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:11px;color:var(--muted)}
+  .rev-legend span{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+  .rev-legend .dotc{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .rev-money{
+    font-size:clamp(19px,3.4vw,23px);font-weight:800;letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;
+  }
+  .rev-money.zero{color:#94A3B8}
+  .rev-money small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:1px;letter-spacing:0}
+  .rev-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-soft);padding:6px 0;border-top:0}
+  .rev-line + .rev-line{border-top:1px dashed var(--line-soft)}
+  .rev-line b{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* ── 푸터 ─────────────────────────────── */
   .foot{
@@ -525,6 +568,11 @@
     </div>
 
     <div class="kpis">
+      <div class="kpi rev">
+        <p class="k-label">확인된 수익</p>
+        <p class="k-value">6,934<span class="unit">원</span></p>
+        <p class="k-note">리뷰·포인트 적립 확인분 · 12/17</p>
+      </div>
       <div class="kpi">
         <p class="k-label">쌀먹 응모 완료</p>
         <p class="k-value">38<span class="unit">건</span></p>
@@ -553,6 +601,7 @@
     <button class="tab" role="tab" id="tab-now" aria-selected="false" data-tab="now">지금 할 일<span class="cnt">4</span></button>
     <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-tab="routine">정기 루틴<span class="cnt">3</span></button>
     <button class="tab" role="tab" id="tab-ssalmeok" aria-selected="false" data-tab="ssalmeok">🎁 쌀먹 대장<span class="cnt">38</span></button>
+    <button class="tab" role="tab" id="tab-revenue" aria-selected="false" data-tab="revenue" aria-controls="sec-revenue">💰 수익 현황<span class="cnt">6,934원</span></button>
     <button class="tab" role="tab" id="tab-assets" aria-selected="false" data-tab="assets">작업 기록<span class="cnt">4</span></button>
   </nav>
 
@@ -781,6 +830,172 @@
       </p>
     </section>
 
+    <!-- 수익 현황 -->
+    <section class="section" id="sec-revenue" data-cat="revenue" aria-labelledby="h-revenue">
+      <div class="sec-head">
+        <span class="sec-kicker">Money in</span>
+        <h2 id="h-revenue">💰 수익 현황</h2>
+        <span class="hint">적립·입금이 확인된 금액만 셉니다</span>
+      </div>
+
+      <div class="rev-hero">
+        <div>
+          <p class="k-label">확인된 누적 수익</p>
+          <p class="amt">6,934<small>원</small></p>
+          <p class="formula">리뷰 적립 5,450원 + 포인트 적립 1,484원 · 지출 0원</p>
+          <div class="rev-bar" aria-hidden="true"><i class="a" style="width:78.6%"></i><i class="b" style="width:21.4%"></i></div>
+          <p class="rev-legend">
+            <span><i class="dotc" style="background:#E86A92"></i>리뷰 적립 5,450원</span>
+            <span><i class="dotc" style="background:#3F8F6B"></i>포인트 적립 1,484원</span>
+          </p>
+        </div>
+        <div>
+          <dl class="rows">
+            <div class="row"><dt>매출 (확인분)</dt><dd>6,934원</dd></div>
+            <div class="row"><dt>지출</dt><dd>0원</dd></div>
+            <div class="row"><dt>순수익</dt><dd>6,934원</dd></div>
+            <div class="row"><dt>아직 못 받은 건</dt><dd>경품 38건 · 발표 대기</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sm-kpis rev-kpis">
+        <div class="sm-kpi"><p class="l">리뷰·포인트 적립</p><p class="v">6,934<small>원</small></p><p class="n">입금 확인분 · 최근 12/01</p></div>
+        <div class="sm-kpi"><p class="l">경품 당첨</p><p class="v">0<small>원</small></p><p class="n">응모 38건 · 발표 대기</p></div>
+        <div class="sm-kpi"><p class="l">디지털 상품</p><p class="v">0<small>원</small></p><p class="n">제작 준비 중</p></div>
+        <div class="sm-kpi"><p class="l">지원금·기타</p><p class="v">0<small>원</small></p><p class="n">조사 중</p></div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico mint" aria-hidden="true">🛍️</div>
+            <div class="card-title">
+              <p class="kicker">① 쇼핑몰 리뷰 적립</p>
+              <h3>네이버페이 리뷰 적립</h3>
+            </div>
+          </div>
+          <p class="rev-money">5,450<small>원</small></p>
+          <div class="badges">
+            <span class="badge mint">입금 확인</span>
+            <span class="badge gray">최근 2026-11-28</span>
+          </div>
+          <div>
+            <div class="rev-line"><span>11/15 리뷰 21건</span><b>2,000원</b></div>
+            <div class="rev-line"><span>11/28 리뷰 5건</span><b>3,450원</b></div>
+            <div class="rev-line"><span>쿠팡 리뷰 127건</span><b>적립 없음</b></div>
+          </div>
+          <p class="mini-note">구매확정이 끝난 적립 대상 건만 써서 받은 포인트예요. 쿠팡은 리뷰마다 적립금이 붙는 구조가 아니에요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico slate" aria-hidden="true">🪙</div>
+            <div class="card-title">
+              <p class="kicker">② 포인트 뽑기·클릭 적립</p>
+              <h3>네이버페이 포인트</h3>
+            </div>
+          </div>
+          <p class="rev-money">1,484<small>원</small></p>
+          <div class="badges">
+            <span class="badge warn">지금은 멈춤</span>
+            <span class="badge gray">최근 2026-12-01</span>
+          </div>
+          <div>
+            <div class="rev-line"><span>12/01 뽑기·클릭 적립</span><b>1,484원</b></div>
+            <div class="rev-line"><span>12/16 참여 중단</span><b>변동 없음</b></div>
+          </div>
+          <p class="mini-note">포인트탭이 AI·자동화 참여를 금지한다고 안내해서 12/16부터 한 건도 누르지 않았어요. 그래서 더 늘지 않는 금액이에요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">🎁</div>
+            <div class="card-title">
+              <p class="kicker">③ 무료 경품·퀴즈</p>
+              <h3>당첨 확정 금액</h3>
+            </div>
+          </div>
+          <p class="rev-money zero">0<small>원</small></p>
+          <div class="badges">
+            <span class="badge gray">발표 대기</span>
+            <span class="badge gray">최근 2026-12-17</span>
+          </div>
+          <div>
+            <div class="rev-line"><span>응모 완료</span><b>38건</b></div>
+            <div class="rev-line"><span>확인된 당첨</span><b>0건</b></div>
+            <div class="rev-line"><span>첫 발표</span><b>12/21</b></div>
+          </div>
+          <p class="mini-note">발표일이 지나 결과가 확인된 건만 금액으로 바꿔 넣어요. 지금은 모두 발표 전이라 0원이에요. 자세한 건은 🎁 쌀먹 대장에 있어요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico mint" aria-hidden="true">🗓️</div>
+            <div class="card-title">
+              <p class="kicker">④ 디지털 상품</p>
+              <h3>캘린더 · 전자책 · 이모티콘</h3>
+            </div>
+          </div>
+          <p class="rev-money zero">0<small>원</small></p>
+          <div class="badges">
+            <span class="badge mint">제작 준비</span>
+            <span class="badge gray">최근 2026-12-16</span>
+          </div>
+          <div>
+            <div class="rev-line"><span>판매 등록</span><b>0건</b></div>
+            <div class="rev-line"><span>첫 상품</span><b>디지털 캘린더·플래너</b></div>
+            <div class="rev-line"><span>지금 단계</span><b>테마 정하는 중</b></div>
+          </div>
+          <p class="mini-note">판매 사이트 입점과 정산 계좌는 본인인증이 필요해서 차차 님 손이 필요한 단계예요. 그때 한 번만 여쭐게요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico slate" aria-hidden="true">🏷️</div>
+            <div class="card-title">
+              <p class="kicker">⑤ 지원금 · 기타</p>
+              <h3>지원금 · 설문 수익</h3>
+            </div>
+          </div>
+          <p class="rev-money zero">0<small>원</small></p>
+          <div class="badges">
+            <span class="badge gray">조사 중</span>
+            <span class="badge gray">최근 2026-12-16</span>
+          </div>
+          <div>
+            <div class="rev-line"><span>지원금 신청</span><b>0건</b></div>
+            <div class="rev-line"><span>달러 설문 사이트</span><b>6곳 조사 완료</b></div>
+            <div class="rev-line"><span>가입·응답</span><b>결정 대기</b></div>
+          </div>
+          <p class="mini-note">설문 답변은 AI 대리가 금지돼 있어서 차차 님이 직접 하셔야 해요. 어디부터 할지만 정해 주시면 가입 절차는 이어서 도와드릴게요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">📅</div>
+            <div class="card-title">
+              <p class="kicker">다음 관문</p>
+              <h3>당첨 발표 일정</h3>
+            </div>
+          </div>
+          <div>
+            <div class="rev-line"><span>12/21</span><b>3건</b></div>
+            <div class="rev-line"><span>12/22</span><b>2건</b></div>
+            <div class="rev-line"><span>12/23 · 12/24</span><b>10건</b></div>
+            <div class="rev-line"><span>12/27 ~ 12/31</span><b>8건</b></div>
+          </div>
+          <p class="mini-note">발표일이 지나면 쪼꼬가 결과를 확인해서, 당첨이면 이 화면의 금액을 바로 바꿔 둘게요. 개별 문자로만 오는 건은 확인이 어려워요.</p>
+        </article>
+
+      </div>
+
+      <p class="mini-note" style="margin-top:12px">
+        실제로 들어온 금액만 적어요. 예상·추정 금액은 넣지 않고, 구매 적립(캐시백)은 산 돈이 일부 돌아온 것이라 수익으로 세지 않아요.
+      </p>
+    </section>
+
     <!-- 작업 기록 -->
     <section class="section" id="sec-assets" data-cat="assets" aria-labelledby="h-assets">
       <div class="sec-head">
@@ -940,7 +1155,7 @@
   </main>
 
   <footer class="foot">
-    <p>쪼꼬가 만든 비서실 대시보드 · 기준일 2026-12-16 · D-day는 오늘 날짜로 자동 계산되고, 체크·메모는 이 브라우저에만 저장됩니다.</p>
+    <p>쪼꼬가 만든 비서실 대시보드 · 기준일 2026-12-17 · D-day는 오늘 날짜로 자동 계산되고, 체크·메모는 이 브라우저에만 저장됩니다.</p>
     <button class="btn-ghost" type="button" id="printBtn">인쇄 · PDF로 저장</button>
   </footer>
 </div>
