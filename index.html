@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF7F2">
-<title>차차 님의 비서실 대시보드 · 쪼꼬</title>
+<title>차차 님의 부수입 대시보드 · 쪼꼬</title>
 <style>
   :root{
     --ivory:#FAF7F2;
@@ -111,7 +111,7 @@
     display:grid;gap:9px;
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  @media (min-width:700px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px} }
+  @media (min-width:700px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px} }
   @media (min-width:1000px){ .kpis{grid-template-columns:repeat(5,minmax(0,1fr))} }
   .kpi.rev{
     grid-column:span 2;
@@ -119,6 +119,7 @@
     border-color:#F6DCE6;
   }
   @media (min-width:1000px){ .kpi.rev{grid-column:auto} }
+  @media (max-width:699px){ .kpi.rev .k-value{font-size:26px} }
   .kpi.rev .k-value{color:var(--pink-deep)}
   .kpi.rev .k-value .unit{margin-left:3px}
   .kpi{
@@ -152,14 +153,15 @@
   }
   .tabs::-webkit-scrollbar{display:none}
   .tab{
-    flex:0 0 auto;
+    flex:1 0 auto;
     border:0;background:transparent;
     padding:10px 15px;min-height:42px;
     border-radius:999px;
     font-size:13px;font-weight:700;color:var(--muted);
     white-space:nowrap;
-    transition:background .18s ease,color .18s ease,transform .12s ease;
+    transition:background .18s ease,color .18s ease;
   }
+  @media (max-width:560px){ .tab{flex:0 0 auto} }
   .tab:hover{color:var(--ink)}
   .tab[aria-selected="true"]{
     background:linear-gradient(135deg,var(--pink) 0%,var(--coral) 100%);
@@ -185,6 +187,7 @@
   .grid{display:grid;gap:12px;grid-template-columns:1fr;align-items:start}
   @media (min-width:720px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
   @media (min-width:1060px){ .grid{gap:16px} }
+  .grid .wide{grid-column:1/-1}
 
   /* ── 카드 ───────────────────────────────── */
   .card{
@@ -260,7 +263,6 @@
     display:grid;place-items:center;
     font-size:10px;font-weight:800;color:var(--pink-deep);
   }
-  .steps .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
 
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{
@@ -299,40 +301,7 @@
   .topic[aria-pressed="true"] .tn{background:var(--pink);color:#fff}
   .pick-line{font-size:11.5px;color:var(--pink-deep);font-weight:650;min-height:17px}
 
-  /* 루틴 */
-  .routine-time{
-    display:inline-flex;align-items:baseline;gap:6px;
-    font-variant-numeric:tabular-nums;
-    font-size:22px;font-weight:800;letter-spacing:-0.03em;
-  }
-  .routine-time small{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
-
-  /* 자산 */
-  .asset-value{
-    font-size:clamp(22px,3.6vw,27px);font-weight:800;letter-spacing:-0.035em;
-    font-variant-numeric:tabular-nums;line-height:1.15;
-  }
-  .asset-value small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
-  .principles{display:grid;gap:5px;margin-top:2px}
-  .principles li{
-    position:relative;padding-left:11px;font-size:11.5px;color:var(--muted);line-height:1.5;
-  }
-  .principles li::before{
-    content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;
-    background:var(--pink);opacity:.55;
-  }
-
-  /* ── 오늘의 책상 ───────────────────────── */
-  .desk{
-    margin-top:30px;padding-top:22px;
-    border-top:1px dashed #E3D4C4;
-  }
-  .desk-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0 0 12px 4px}
-  .desk-head h2{font-size:15px;font-weight:800}
-  .desk-head p{font-size:11.5px;color:var(--muted)}
-  .desk-grid{display:grid;gap:12px;grid-template-columns:1fr;align-items:start}
-  @media (min-width:860px){ .desk-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px} }
-
+  /* 할 일 */
   .todo-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   .todo-top h3{font-size:13px;font-weight:800;letter-spacing:.01em}
   .todo-count{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -391,24 +360,6 @@
   }
   .btn-add:hover{background:#0F172A}
 
-  textarea{
-    width:100%;resize:vertical;
-    font:inherit;font-size:13px;line-height:1.65;
-    padding:12px;min-height:170px;
-    border:1px solid var(--line);border-radius:12px;
-    background:#FDFCFA;color:var(--ink);
-  }
-  textarea:focus{outline:none;border-color:#E7B9CA;background:#fff;box-shadow:0 0 0 3px rgba(232,106,146,.12)}
-  .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .memo-state{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .memo-state.saved{color:var(--mint)}
-  .linkish{
-    border:0;background:transparent;color:var(--muted);
-    font-size:11.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px;
-    padding:6px 2px;
-  }
-  .linkish:hover{color:var(--pink-deep)}
-
   /* ── 쌀먹 대장 ─────────────────────────── */
   .sm-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 12px}
   .sm-sum span{
@@ -420,9 +371,10 @@
   @media (min-width:700px){ .sm-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} }
   .sm-kpis.rev-kpis{margin-bottom:0}
   @media (min-width:700px){ .sm-kpis.rev-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (min-width:700px){ .sm-kpis.track-kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
   .sm-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px 11px}
   .sm-kpi .l{font-size:10.5px;font-weight:650;color:var(--muted)}
-  .sm-kpi .v{font-size:clamp(17px,3vw,21px);font-weight:800;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .sm-kpi .v{font-size:clamp(15px,2.7vw,19px);font-weight:800;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.25}
   .sm-kpi .v small{font-size:11px;font-weight:700;color:var(--muted);margin-left:1px}
   .sm-kpi .n{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
   .sm-tools{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px;box-shadow:var(--shadow-soft)}
@@ -449,7 +401,7 @@
   .sm-list{display:grid;gap:8px}
   @media (min-width:980px){ .sm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
   .sm-item{display:flex;gap:11px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:var(--shadow-soft)}
-  .sm-item .bar{flex:0 0 4px;border-radius:99px;background:#E7EAEF}
+  .sm-item .bar{flex:0 0 4px;border-radius:99px;background:#E7EAEF;height:auto;margin:0}
   .sm-item.done .bar{background:var(--mint)}
   .sm-item.go .bar{background:#4F8DF7}
   .sm-item.diy .bar{background:#E0A24A}
@@ -493,13 +445,6 @@
   .rev-hero .amt small{font-size:15px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
   .rev-hero .formula{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px}
   .rev-hero .rows{border-top:1px solid var(--line-soft)}
-  .rev-bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:#F3EBE3;margin-top:4px}
-  .rev-bar i{display:block;height:100%}
-  .rev-bar i.a{background:linear-gradient(90deg,var(--pink),var(--coral))}
-  .rev-bar i.b{background:linear-gradient(90deg,#8FBFAA,#3F8F6B)}
-  .rev-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:11px;color:var(--muted)}
-  .rev-legend span{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
-  .rev-legend .dotc{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
   .rev-money{
     font-size:clamp(19px,3.4vw,23px);font-weight:800;letter-spacing:-0.03em;
     font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;
@@ -532,11 +477,10 @@
 
   @media print{
     body{background:#fff}
-    .tabs,.todo-form,.del,.btn-add,.linkish,.btn-ghost,.clock{display:none!important}
+    .tabs,.todo-form,.del,.btn-add,.btn-ghost,.clock{display:none!important}
     .section[hidden]{display:block!important}
     .card,.hero{box-shadow:none;break-inside:avoid}
     .wrap{max-width:none;padding:0}
-    textarea{border:1px solid #ddd;min-height:120px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -551,20 +495,19 @@
       <div class="brand">
         <div class="avatar" aria-hidden="true">쪼</div>
         <div>
-          <p class="eyebrow">Private Office · 비서실</p>
-          <h1>차차 님의 비서실 대시보드</h1>
+          <p class="eyebrow">Side Income Office · 부수입</p>
+          <h1>차차 님의 부수입 대시보드</h1>
           <p class="hero-sub">
             <span>어시스턴트 <b>쪼꼬</b></span><span class="dot">·</span>
             <span>기준일 <b>2026-12-17</b></span><span class="dot">·</span>
-            <span>생활권 <b>울산</b></span><span class="dot">·</span>
-            <span><b>다섯 살</b> 아이와 함께</span>
+            <span>협업 <b>꼬미</b> · Slack <b>#부수입</b></span>
           </p>
         </div>
       </div>
       <div class="clock">
         <p class="c-label">지금</p>
-        <p class="c-time" id="clockTime">오전 12:45</p>
-        <p class="c-date" id="clockDate">2026.12.16 (수)</p>
+        <p class="c-time" id="clockTime">오후 11:14</p>
+        <p class="c-date" id="clockDate">2026.12.17 (목)</p>
       </div>
     </div>
 
@@ -576,262 +519,40 @@
       </div>
       <div class="kpi">
         <p class="k-label">쌀먹 응모 완료</p>
-        <p class="k-value">38<span class="unit">건</span></p>
+        <p class="k-value"><span id="heroDone">38</span><span class="unit">건</span></p>
         <p class="k-note">무료 설문·투표·퀴즈 · 12/17</p>
       </div>
       <div class="kpi">
-        <p class="k-label">정기 자동 루틴</p>
-        <p class="k-value">3<span class="unit">개</span></p>
-        <p class="k-note">매일 · 매주 쪼꼬가 챙김</p>
+        <p class="k-label">부수입 트랙</p>
+        <p class="k-value">4<span class="unit">개</span></p>
+        <p class="k-note">플래너 · 지원금 · 전자책 · 이모티콘</p>
       </div>
       <div class="kpi">
-        <p class="k-label">가장 급한 마감</p>
-        <p class="k-value">12/18<span class="unit">까지</span></p>
-        <p class="k-note">한국부동산원 설문 · 양평군 조사</p>
+        <p class="k-label">첫 당첨 발표</p>
+        <p class="k-value" data-dday="2026-12-21" data-tpl="{d}">D-4</p>
+        <p class="k-note">12/21 · 발표 뒤 결과 확인</p>
       </div>
       <div class="kpi">
-        <p class="k-label">크리스마스 나들이</p>
-        <p class="k-value" data-dday="2026-12-25" data-tpl="{d}">D-9</p>
-        <p class="k-note">예약은 12/22까지</p>
+        <p class="k-label">판매 등록</p>
+        <p class="k-value">0<span class="unit">건</span></p>
+        <p class="k-note">위버딩·Gumroad 승인 대기</p>
       </div>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="비서실 항목 보기">
-    <button class="tab" role="tab" id="tab-all" aria-selected="true" aria-controls="sec-now" data-tab="all">전체</button>
-    <button class="tab" role="tab" id="tab-now" aria-selected="false" data-tab="now">지금 할 일<span class="cnt">4</span></button>
-    <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-tab="routine">정기 루틴<span class="cnt">3</span></button>
-    <button class="tab" role="tab" id="tab-ssalmeok" aria-selected="false" data-tab="ssalmeok">🎁 쌀먹 대장<span class="cnt">38</span></button>
-    <button class="tab" role="tab" id="tab-revenue" aria-selected="false" data-tab="revenue" aria-controls="sec-revenue">💰 수익 현황<span class="cnt">0원</span></button>
-    <button class="tab" role="tab" id="tab-assets" aria-selected="false" data-tab="assets">작업 기록<span class="cnt">4</span></button>
+  <nav class="tabs" role="tablist" aria-label="부수입 항목 보기">
+    <button class="tab" role="tab" id="tab-revenue" aria-selected="true" aria-controls="sec-revenue" data-tab="revenue">💰 수익 현황<span class="cnt">0원</span></button>
+    <button class="tab" role="tab" id="tab-ssalmeok" aria-selected="false" aria-controls="sec-ssalmeok" data-tab="ssalmeok">🎁 쌀먹 대장<span class="cnt">38</span></button>
+    <button class="tab" role="tab" id="tab-pipeline" aria-selected="false" aria-controls="sec-pipeline" data-tab="pipeline">🛠️ 부수입 파이프라인<span class="cnt">4</span></button>
   </nav>
 
   <noscript>
-    <p class="noscript">지금 화면의 일정·기록은 그대로 보이지만, 아래 체크리스트와 메모는 브라우저 저장 기능을 쓰기 때문에 자바스크립트를 켜야 저장됩니다.</p>
+    <p class="noscript">지금 화면의 기록은 그대로 보이지만, 아래 체크리스트는 브라우저 저장 기능을 쓰기 때문에 자바스크립트를 켜야 저장됩니다.</p>
   </noscript>
 
   <main>
 
-    <!-- 지금 할 일 -->
-    <section class="section" id="sec-now" data-cat="now" aria-labelledby="h-now">
-      <div class="sec-head">
-        <span class="sec-kicker">Action needed</span>
-        <h2 id="h-now">지금 결정·진행 대기</h2>
-        <span class="hint">고르거나 확인해 주실 것만 남았어요</span>
-      </div>
-
-      <div class="grid">
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico" aria-hidden="true">🎄</div>
-            <div class="card-title">
-              <p class="kicker">나들이 · 준비</p>
-              <h3>크리스마스 나들이 (12/25)</h3>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge" data-dday="2026-12-25" data-tpl="{d}">D-9</span>
-            <span class="badge warn" data-dday="2026-12-22" data-tpl="예약 마감 {d}">예약 마감 D-6</span>
-          </div>
-          <dl class="rows">
-            <div class="row"><dt>날짜</dt><dd>2026.12.25(금)</dd></div>
-            <div class="row"><dt>후보</dt><dd>5곳 조사 완료</dd></div>
-            <div class="row"><dt>온라인 예약</dt><dd>이용일 3일 전 마감</dd></div>
-          </dl>
-          <div class="todo-wait">
-            <p class="tw-title">대기 중</p>
-            <ul class="steps">
-              <li><span class="n">1</span><span>갈 곳 하나 고르기</span></li>
-              <li><span class="n">2</span><span>회차·인원 정하면 예약 준비</span></li>
-            </ul>
-          </div>
-          <p class="mini-note">어린이박물관은 <b>12/22까지</b> 온라인 예약이 필요해요. 그 뒤에는 당일 현장 접수만 남아요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🎁</div>
-            <div class="card-title">
-              <p class="kicker">응모 · 발표 대기</p>
-              <h3>무료 경품·퀴즈 38건</h3>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge mint">12/17 응모 완료</span>
-            <span class="badge gray">회원가입 없이 진행</span>
-          </div>
-          <dl class="rows">
-            <div class="row"><dt>한국부동산원 설문</dt><dd>~12/18 · 아메리카노 50명</dd></div>
-            <div class="row"><dt>양평군 군정홍보 조사</dt><dd>~12/18 · 1만원 200명</dd></div>
-            <div class="row"><dt>광업 골든벨 퀴즈</dt><dd>~12/18 · 1만원 25명</dd></div>
-          </dl>
-          <p class="mini-note">당첨자 발표는 주최 쪽 공지나 문자로 와요. 발표일이 지나면 쪼꼬가 확인해서 알려 드려요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico slate" aria-hidden="true">🏥</div>
-            <div class="card-title">
-              <p class="kicker">건강</p>
-              <h3>국가건강검진 확인</h3>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge warn" data-dday="2026-12-31" data-tpl="마감 {d}">마감 D-15</span>
-          </div>
-          <dl class="rows">
-            <div class="row"><dt>대상</dt><dd>짝수년도 출생자</dd></div>
-            <div class="row"><dt>마감</dt><dd>2026.12.31(목)</dd></div>
-          </dl>
-          <div class="todo-wait">
-            <p class="tw-title">대기 중</p>
-            <ul class="steps">
-              <li><span class="n">1</span><span>올해 검진 여부 확인 (받았는지 / 안 받았는지)</span></li>
-            </ul>
-          </div>
-          <p class="mini-note">해가 바뀌기 전에 여부만 정리해 두면, 필요할 때 받을 수 있는 곳과 남은 날짜를 이어서 챙길게요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🎬</div>
-            <div class="card-title">
-              <p class="kicker">부업 · 준비 중</p>
-              <h3>유튜브 쇼츠 부업 시작</h3>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge mint">첫 편 주제 선택 대기</span>
-          </div>
-          <p class="desc">얼굴·가족은 내보내지 않고, 아이패드만으로 만드는 구성이에요.</p>
-          <div class="chips">
-            <span class="chip">iPad Pro 11형 · 영상 편집</span>
-            <span class="chip">클로드 · 대본·프롬프트</span>
-            <span class="chip">힉스필드 웹 · 영상 생성</span>
-            <span class="chip">캡컷 / VLLO · 컷·자막</span>
-          </div>
-          <p class="mini-note">아이패드에서는 클로드 앱이 편집을 하지 못해서, 영상 생성은 힉스필드 웹에서, 컷·자막은 캡컷이나 VLLO에서 하시면 돼요.</p>
-          <div>
-            <p class="kicker" style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">첫 편 주제 후보 · 눌러서 표시해 두세요</p>
-            <div class="topics" id="topics" role="group" aria-label="쇼츠 첫 편 주제 후보">
-              <button class="topic" type="button" aria-pressed="false" data-topic="0"><span class="tn">1</span><span>AI·오피스 툴 1분 사용법</span></button>
-              <button class="topic" type="button" aria-pressed="false" data-topic="1"><span class="tn">2</span><span>세금·연말정산 ‘계산’ 시리즈</span></button>
-              <button class="topic" type="button" aria-pressed="false" data-topic="2"><span class="tn">3</span><span>직장인 노무 1분 (연차·퇴직금·실업급여)</span></button>
-              <button class="topic" type="button" aria-pressed="false" data-topic="3"><span class="tn">4</span><span>정부 지원금·육아 혜택 캘린더</span></button>
-              <button class="topic" type="button" aria-pressed="false" data-topic="4"><span class="tn">5</span><span>부동산·전세 ‘계약 전 체크’ 1분</span></button>
-            </div>
-            <p class="pick-line" id="pickLine">아직 고르지 않음</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 정기 루틴 -->
-    <section class="section" id="sec-routine" data-cat="routine" aria-labelledby="h-routine">
-      <div class="sec-head">
-        <span class="sec-kicker">Scheduled</span>
-        <h2 id="h-routine">정기 자동 루틴</h2>
-        <span class="hint">쪼꼬가 정해진 시각에 알아서 챙겨요</span>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <div class="ico" aria-hidden="true">☀️</div>
-            <div class="card-title">
-              <p class="kicker">매일 아침</p>
-              <h3>아침 브리핑</h3>
-            </div>
-          </div>
-          <p class="routine-time">06:43 <small>매일</small></p>
-          <p class="desc">생활권 <b>날씨·대기질</b>과 함께, 오늘 <b>예약 없이 바로 갈 수 있는</b> 아이 나들이·실내 공간을 골라 아침에 정리해 드려요.</p>
-          <div class="chips">
-            <span class="chip">날씨 · 기온 · 강수</span>
-            <span class="chip">미세먼지 · 초미세먼지</span>
-            <span class="chip">예약 없는 나들이</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🎪</div>
-            <div class="card-title">
-              <p class="kicker">주 1회</p>
-              <h3>주말 나들이 미리 알림</h3>
-            </div>
-          </div>
-          <p class="routine-time">수 09:00 <small>매주</small></p>
-          <p class="desc">주말에 울산·근교에서 열리는 <b>유아 체험</b>과 <b>사전예약 마감일</b>을 미리 알려 드려요. 주말이 다가와서 놓치는 일이 없게요.</p>
-          <div class="chips">
-            <span class="chip">울산 · 근교</span>
-            <span class="chip">유아 체험</span>
-            <span class="chip">사전예약 마감일</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🎁</div>
-            <div class="card-title">
-              <p class="kicker">매일 오후</p>
-              <h3>무료 경품·퀴즈 자동 응모</h3>
-            </div>
-          </div>
-          <p class="routine-time">14:00 <small>매일</small></p>
-          <p class="desc">새로 열린 <b>무료 경품·퀴즈·이벤트</b>를 찾아 공식 폼으로 응모하고, 발표일이 지난 건은 결과까지 확인해 알려 드려요.</p>
-          <div class="chips">
-            <span class="chip">회원가입 없이</span>
-            <span class="chip">본인인증·SNS 인증 없이</span>
-            <span class="chip">당첨 발표 확인</span>
-          </div>
-          <p class="mini-note">AI·자동화 참여를 금지하는 플랫폼은 건너뛰고, 마케팅 수신 동의가 필요한 건은 넣지 않아요.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 쌀먹 대장 -->
-    <section class="section" id="sec-ssalmeok" data-cat="ssalmeok" aria-labelledby="h-ssalmeok">
-      <div class="sec-head">
-        <span class="sec-kicker">Giveaway ledger</span>
-        <h2 id="h-ssalmeok">🎁 쌀먹 대장</h2>
-        <span class="hint">공식 공고로 직접 확인한 무료 설문·투표·공모전만 모았어요</span>
-      </div>
-
-      <p class="sm-sum" id="smSum"></p>
-
-      <div class="sm-kpis">
-        <div class="sm-kpi"><p class="l">총 수집</p><p class="v" id="kTotal">0<small>건</small></p><p class="n">확인해서 올린 전체</p></div>
-        <div class="sm-kpi"><p class="l">응모 완료</p><p class="v" id="kDone">0<small>건</small></p><p class="n">제출 끝난 건</p></div>
-        <div class="sm-kpi"><p class="l">당첨·수상</p><p class="v" id="kWin">0<small>건</small></p><p class="n">결과가 온 건만</p></div>
-        <div class="sm-kpi"><p class="l">오늘 마감</p><p class="v" id="kToday">0<small>건</small></p><p class="n">미응모 기준</p></div>
-        <div class="sm-kpi"><p class="l">임박 (3일 내)</p><p class="v" id="kSoon">0<small>건</small></p><p class="n">미응모 마감 임박</p></div>
-      </div>
-
-      <div class="sm-tools">
-        <div class="sm-search">
-          <label for="smSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">이벤트 검색</label>
-          <input id="smSearch" type="search" placeholder="제목·기관·혜택으로 검색" autocomplete="off">
-        </div>
-        <div class="sm-chips" id="smChips" role="group" aria-label="상태로 거르기"></div>
-        <div class="sm-sorts" role="group" aria-label="정렬">
-          <span>정렬</span>
-          <button type="button" data-sort="prio" aria-pressed="true">우선순</button>
-          <button type="button" data-sort="prize" aria-pressed="false">상금순</button>
-          <button type="button" data-sort="due" aria-pressed="false">마감순</button>
-        </div>
-      </div>
-
-      <p class="sm-count"><span id="smCount">0건 표시</span><span>기준 2026-12-17</span></p>
-      <div class="sm-list" id="smList"></div>
-      <p class="mini-note" style="margin-top:12px">
-        혜택이 <b>공고 확인</b>으로 적힌 건은 상금·인원을 주최 공고에서 확인 중이에요. 마감일·D-day는 오늘 날짜로 자동 계산되고,
-        이름·연락처는 이 페이지에 남기지 않아요(응모 기록은 증빙 스크린샷으로만 보관).
-      </p>
-    </section>
-
-    <!-- 수익 현황 -->
+    <!-- ① 수익 현황 -->
     <section class="section" id="sec-revenue" data-cat="revenue" aria-labelledby="h-revenue">
       <div class="sec-head">
         <span class="sec-kicker">Money in</span>
@@ -844,7 +565,7 @@
           <p class="k-label">확인된 누적 수익</p>
           <p class="amt">0<small>원</small></p>
           <p class="formula">경품 당첨 0원 + 디지털 상품 0원 + 지원금·기타 0원 · 지출 0원</p>
-          <p class="rev-legend">아직 확정된 수익이 없어요 · 첫 당첨 발표 12/21</p>
+          <p class="mini-note" style="margin-top:6px">아직 확정된 수익이 없어요 · 첫 당첨 발표 12/21</p>
         </div>
         <div>
           <dl class="rows">
@@ -895,15 +616,15 @@
           </div>
           <p class="rev-money zero">0<small>원</small></p>
           <div class="badges">
-            <span class="badge mint">제작 준비</span>
-            <span class="badge gray">최근 2026-12-16</span>
+            <span class="badge mint">제작 착수</span>
+            <span class="badge gray">최근 2026-12-17</span>
           </div>
           <div>
             <div class="rev-line"><span>판매 등록</span><b>0건</b></div>
-            <div class="rev-line"><span>첫 상품</span><b>디지털 캘린더·플래너</b></div>
-            <div class="rev-line"><span>지금 단계</span><b>테마 정하는 중</b></div>
+            <div class="rev-line"><span>첫 상품</span><b>2027 캘린더·플래너 PDF</b></div>
+            <div class="rev-line"><span>지금 단계</span><b>판매용 PDF 제작</b></div>
           </div>
-          <p class="mini-note">판매 사이트 입점과 정산 계좌는 본인인증이 필요해서 차차 님 손이 필요한 단계예요. 그때 한 번만 여쭐게요.</p>
+          <p class="mini-note">판매처 입점·정산 계좌는 본인인증이 필요해서 차차 님 손이 필요한 단계예요. 그때 한 번만 여쭐게요.</p>
         </article>
 
         <article class="card">
@@ -917,7 +638,7 @@
           <p class="rev-money zero">0<small>원</small></p>
           <div class="badges">
             <span class="badge gray">조사 중</span>
-            <span class="badge gray">최근 2026-12-16</span>
+            <span class="badge gray">최근 2026-12-17</span>
           </div>
           <div>
             <div class="rev-line"><span>지원금 신청</span><b>0건</b></div>
@@ -948,161 +669,279 @@
 
       <p class="mini-note" style="margin-top:12px">
         실제로 들어온 금액만 적어요. 예상·추정 금액은 넣지 않고, 구매 적립(캐시백)은 산 돈이 일부 돌아온 것이라 수익으로 세지 않아요.
+        쇼핑몰 리뷰·네이버페이 포인트 적립은 수익 집계에서 빼 두었습니다(차차 님 지시 2026-12-17).
       </p>
     </section>
 
-    <!-- 작업 기록 -->
-    <section class="section" id="sec-assets" data-cat="assets" aria-labelledby="h-assets">
+    <!-- ② 쌀먹 대장 -->
+    <section class="section" id="sec-ssalmeok" data-cat="ssalmeok" aria-labelledby="h-ssalmeok">
       <div class="sec-head">
-        <span class="sec-kicker">Work &amp; records</span>
-        <h2 id="h-assets">작업 기록</h2>
-        <span class="hint">쪼꼬가 맡아서 해 온 일과 지키는 방식</span>
+        <span class="sec-kicker">Giveaway ledger</span>
+        <h2 id="h-ssalmeok">🎁 쌀먹 대장</h2>
+        <span class="hint">공식 공고로 직접 확인한 무료 설문·투표·공모전만 모았어요</span>
       </div>
 
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <div class="ico mint" aria-hidden="true">📦</div>
-            <div class="card-title">
-              <p class="kicker">쇼핑몰 리뷰</p>
-              <h3>리뷰 적립 작업</h3>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge mint">진행 중</span>
-            <span class="badge gray">적립 대상 건만</span>
-          </div>
-          <ul class="principles" style="gap:7px">
-            <li style="font-size:12.5px">구매확정을 마친 건·적립 대상 건만 리뷰를 써요</li>
-            <li style="font-size:12.5px">리뷰는 1인칭으로, 실제 쓴 사람처럼</li>
-            <li style="font-size:12.5px">구매확정은 대신 누르지 않아요</li>
-          </ul>
-        </article>
+      <p class="sm-sum" id="smSum"></p>
+
+      <div class="sm-kpis">
+        <div class="sm-kpi"><p class="l">총 수집</p><p class="v" id="kTotal">0<small>건</small></p><p class="n">확인해서 올린 전체</p></div>
+        <div class="sm-kpi"><p class="l">응모 완료</p><p class="v" id="kDone">0<small>건</small></p><p class="n">제출 끝난 건</p></div>
+        <div class="sm-kpi"><p class="l">당첨·수상</p><p class="v" id="kWin">0<small>건</small></p><p class="n">결과가 온 건만</p></div>
+        <div class="sm-kpi"><p class="l">오늘 마감</p><p class="v" id="kToday">0<small>건</small></p><p class="n">미응모 기준</p></div>
+        <div class="sm-kpi"><p class="l">임박 (3일 내)</p><p class="v" id="kSoon">0<small>건</small></p><p class="n">미응모 마감 임박</p></div>
+      </div>
+
+      <div class="sm-tools">
+        <div class="sm-search">
+          <label for="smSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">이벤트 검색</label>
+          <input id="smSearch" type="search" placeholder="제목·기관·혜택으로 검색" autocomplete="off">
+        </div>
+        <div class="sm-chips" id="smChips" role="group" aria-label="상태로 거르기"></div>
+        <div class="sm-sorts" role="group" aria-label="정렬">
+          <span>정렬</span>
+          <button type="button" data-sort="prio" aria-pressed="true">우선순</button>
+          <button type="button" data-sort="prize" aria-pressed="false">상금순</button>
+          <button type="button" data-sort="due" aria-pressed="false">마감순</button>
+        </div>
+      </div>
+
+      <p class="sm-count"><span id="smCount">0건 표시</span><span>기준 2026-12-17</span></p>
+      <div class="sm-list" id="smList"></div>
+      <p class="mini-note" style="margin-top:12px">
+        혜택이 <b>공고 확인</b>으로 적힌 건은 상금·인원을 주최 공고에서 확인 중이에요. 마감일·D-day는 오늘 날짜로 자동 계산되고,
+        이름·연락처는 이 페이지에 남기지 않아요(응모 기록은 증빙 스크린샷으로만 보관).
+      </p>
+      <p class="mini-note" style="margin-top:6px">
+        매일 <b>14:00</b>에 쪼꼬가 새 응모 건을 찾아 공식 폼으로 제출하고 이 장부를 갱신해요. 회원가입·SNS 인증·휴대폰 본인인증·유료 결제가 필요한 건과
+        AI 자동화 참여를 금지하는 곳은 넣지 않아요.
+      </p>
+    </section>
+
+    <!-- ③ 부수입 파이프라인 -->
+    <section class="section" id="sec-pipeline" data-cat="pipeline" aria-labelledby="h-pipeline">
+      <div class="sec-head">
+        <span class="sec-kicker">Pipeline</span>
+        <h2 id="h-pipeline">🛠️ 부수입 파이프라인</h2>
+        <span class="hint">제작·조사 중인 트랙과 차차 님 손이 필요한 단계</span>
+      </div>
+
+      <div class="sm-kpis track-kpis">
+        <div class="sm-kpi"><p class="l">2027 캘린더·플래너</p><p class="v">제작 착수</p><p class="n">판매용 PDF · 미리보기</p></div>
+        <div class="sm-kpi"><p class="l">지원금 전수 조사</p><p class="v">1차 조사</p><p class="n">공개 조건 기준</p></div>
+        <div class="sm-kpi"><p class="l">AI 전자책 시리즈</p><p class="v">1권 기획</p><p class="n">2·3권 목차 초안</p></div>
+        <div class="sm-kpi"><p class="l">라인 이모티콘</p><p class="v">시안 기획</p><p class="n">370×320 PNG</p></div>
+      </div>
+
+      <div class="grid" style="margin-top:10px">
 
         <article class="card">
           <div class="card-head">
-            <div class="ico slate" aria-hidden="true">📸</div>
+            <div class="ico mint" aria-hidden="true">🗓️</div>
             <div class="card-title">
-              <p class="kicker">사진 정리</p>
-              <h3>아이 어린이집 사진</h3>
+              <p class="kicker">트랙 ① · 디지털 상품</p>
+              <h3>2027 캘린더·플래너 PDF</h3>
             </div>
           </div>
           <div class="badges">
-            <span class="badge gray">2026-11-06 기준</span>
-            <span class="badge mint">연도별 정리 완료</span>
-          </div>
-          <p class="mini-note">알림장에서 받아 연도별 폴더로 정리해 둔 사진이에요. 새로 올라온 사진은 말씀하시면 이어서 받아 둘게요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico slate" aria-hidden="true">📱</div>
-            <div class="card-title">
-              <p class="kicker">내 기기</p>
-              <h3>iPad Pro 11형 4세대 (Wi-Fi)</h3>
-            </div>
+            <span class="badge mint">제작 착수</span>
+            <span class="badge warn">판매 등록 보류 · 승인 대기</span>
           </div>
           <dl class="rows">
-            <div class="row"><dt>용도</dt><dd>쇼츠 편집</dd></div>
-            <div class="row"><dt>편집 앱</dt><dd>캡컷 · VLLO</dd></div>
-            <div class="row"><dt>영상 생성</dt><dd>힉스필드 웹</dd></div>
+            <div class="row"><dt>구성</dt><dd>표지 · 2027 월간 12장 · 주간 · 습관 · 메모</dd></div>
+            <div class="row"><dt>판본</dt><dd>한·영판 · A4 인쇄용 + 태블릿용</dd></div>
+            <div class="row"><dt>판매처</dt><dd>위버딩 · Gumroad (입점 심사 중)</dd></div>
+            <div class="row"><dt>지금 단계</dt><dd>판매용 PDF · 미리보기 제작</dd></div>
           </dl>
-          <p class="mini-note">영상 편집용으로는 충분한 기기예요. 저장 용량만 주기적으로 정리해 주세요.</p>
+          <div class="chips">
+            <span class="chip">판매용 PDF</span>
+            <span class="chip">미리 써보기 10장 이내 · 50MB</span>
+            <span class="chip">카드뉴스 3장 1080×1350</span>
+            <span class="chip">PDF·ZIP 1.5GB 이내</span>
+          </div>
+          <p class="mini-note">꼬미가 본문·레이아웃, 쪼꼬가 홍보 이미지·판매 문구·규격 검수를 맡아요. 승인 전에는 계정 생성·상품 등록을 하지 않아요.</p>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <div class="ico" aria-hidden="true">🌐</div>
+            <div class="ico slate" aria-hidden="true">🏷️</div>
             <div class="card-title">
-              <p class="kicker">웹 배포</p>
-              <h3>이 대시보드</h3>
+              <p class="kicker">트랙 ② · 지원금</p>
+              <h3>받을 수 있는 지원금 전수 조사</h3>
             </div>
           </div>
           <div class="badges">
-            <span class="badge mint">GitHub Pages</span>
-            <span class="badge gray">2026-12-16 공개</span>
+            <span class="badge mint">1차 조사 중</span>
+            <span class="badge gray">개인정보 미입력</span>
           </div>
-          <p class="desc">폰이나 아이패드에서 <a href="https://chacha-bbubbu.github.io/Chacha-dashboard/"><b>링크만 눌러</b></a> 열 수 있게 웹에 올려 두었어요. 개인정보는 담지 않고, 할 일·메모는 이 브라우저에만 저장돼요.</p>
+          <dl class="rows">
+            <div class="row"><dt>기준</dt><dd>공개된 신청 조건만</dd></div>
+            <div class="row"><dt>표 항목</dt><dd>자격 · 금액 · 신청 방법 · 기한</dd></div>
+            <div class="row"><dt>표시</dt><dd>본인인증 필요 건은 '손 필요'</dd></div>
+            <div class="row"><dt>지금 단계</dt><dd>1차 조사표 작성</dd></div>
+          </dl>
+          <p class="mini-note">거주 지역·자녀 연령·생활 상황 같은 공개 조건으로만 추리고, 개인정보는 넣지 않아요. 신청은 차차 님이 고른 건만 진행해요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">📚</div>
+            <div class="card-title">
+              <p class="kicker">트랙 ③ · 디지털 상품</p>
+              <h3>AI 전자책 시리즈</h3>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge mint">1권 기획</span>
+            <span class="badge gray">2·3권 목차 초안</span>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>1권 범위</dt><dd>주제 → 목차 → 원고 → 표지 → PDF</dd></div>
+            <div class="row"><dt>분량</dt><dd>30~50쪽 + 부록 템플릿</dd></div>
+            <div class="row"><dt>표기</dt><dd>AI 활용 사실 판권면·판매 페이지에</dd></div>
+            <div class="row"><dt>지금 단계</dt><dd>1권 주제 확정 대기</dd></div>
+          </dl>
           <div class="chips">
-            <span class="chip mono">chacha-bbubbu.github.io/Chacha-dashboard</span>
+            <span class="chip">디지털 상품 첫 판매 워크북</span>
+            <span class="chip">지원금·바우처 신청 체크리스트</span>
+            <span class="chip">아이와 함께하는 주말 기록장</span>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 비서실 원칙 -->
-    <section class="section" aria-labelledby="h-rule">
-      <div class="sec-head">
-        <span class="sec-kicker">House rules</span>
-        <h2 id="h-rule">연락처 · 비서실 원칙</h2>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <div class="ico" aria-hidden="true">📞</div>
-            <div class="card-title">
-              <p class="kicker">가족 대리 통화</p>
-              <h3>가족에게 전화가 필요할 때</h3>
-            </div>
-          </div>
-          <p class="desc">“전화해줘” 하고 말씀하시면 걸어 드려요. <b>걸기 전에 한 번 확인</b>받고 진행하고, 통화 내용은 요약해서 전해 드려요.</p>
-          <ul class="principles" style="gap:7px">
-            <li style="font-size:12.5px">연락처와 통화 기록은 이 페이지에 남기지 않아요</li>
-            <li style="font-size:12.5px">누구에게 걸지, 무슨 말을 전할지는 말씀하신 대로만</li>
-          </ul>
+          <p class="mini-note">위 세 가지는 후보일 뿐 확정이 아니에요. 차차 님이 하나 고르시면 그 주제로 1권부터 만들고, 2·3권은 반응을 보고 늘려요.</p>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🔒</div>
+            <div class="ico mint" aria-hidden="true">🎭</div>
             <div class="card-title">
-              <p class="kicker">비서실 원칙</p>
-              <h3>지키고 있는 선</h3>
+              <p class="kicker">트랙 ④ · 이모티콘</p>
+              <h3>라인(LINE) 이모티콘 시안</h3>
             </div>
           </div>
-          <ul class="principles" style="gap:8px">
-            <li style="font-size:13px">요청 없는 비공개 계정·메일은 열어보지 않아요</li>
-            <li style="font-size:13px">공개 페이지에는 이름·연락처·계정을 올리지 않아요</li>
-            <li style="font-size:13px">돈이 나가거나 다른 사람에게 닿는 일은 먼저 확인받아요</li>
-          </ul>
-          <p class="mini-note">맡겨 주신 일에 필요한 만큼만 확인하고, 쓰고 난 기록은 여기에 남겨 둬요.</p>
+          <div class="badges">
+            <span class="badge mint">시안 기획</span>
+            <span class="badge gray">규격 확인 완료</span>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>규격</dt><dd>370×320px · PNG 투명 배경</dd></div>
+            <div class="row"><dt>구성</dt><dd>캐릭터 1종 + 문구 8~16개</dd></div>
+            <div class="row"><dt>지금 단계</dt><dd>캐릭터 · 문구 기획</dd></div>
+            <div class="row"><dt>등록</dt><dd>라인 크리에이터스 마켓 · 본인인증 필요</dd></div>
+          </dl>
+          <p class="mini-note">캐릭터·문구는 꼬미, 이미지 시안과 규격 검수는 쪼꼬가 맡아요. 등록은 차차 님 인증 뒤에 진행해요.</p>
         </article>
-      </div>
-    </section>
 
-    <!-- 오늘의 책상 -->
-    <section class="desk" aria-labelledby="h-desk">
-      <div class="desk-head">
-        <h2 id="h-desk">오늘의 책상</h2>
-        <p>체크와 메모는 이 브라우저에만 저장돼요</p>
-      </div>
-      <div class="desk-grid">
+        <article class="card">
+          <div class="card-head">
+            <div class="ico slate" aria-hidden="true">🎬</div>
+            <div class="card-title">
+              <p class="kicker">부업 트랙 · 영상</p>
+              <h3>유튜브 쇼츠 부업</h3>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge mint">준비 중</span>
+            <span class="badge gray">첫 편 주제 선택 대기</span>
+          </div>
+          <p class="desc">얼굴·가족은 내보내지 않고, 아이패드만으로 만드는 구성이에요.</p>
+          <div class="chips">
+            <span class="chip">iPad Pro 11형 · 편집</span>
+            <span class="chip">클로드 · 대본·프롬프트</span>
+            <span class="chip">힉스필드 웹 · 영상 생성</span>
+            <span class="chip">캡컷 / VLLO · 컷·자막</span>
+          </div>
+          <div>
+            <p class="kicker" style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">첫 편 주제 후보 · 눌러서 표시해 두세요</p>
+            <div class="topics" id="topics" role="group" aria-label="쇼츠 첫 편 주제 후보">
+              <button class="topic" type="button" aria-pressed="false" data-topic="0"><span class="tn">1</span><span>AI·오피스 툴 1분 사용법</span></button>
+              <button class="topic" type="button" aria-pressed="false" data-topic="1"><span class="tn">2</span><span>세금·연말정산 ‘계산’ 시리즈</span></button>
+              <button class="topic" type="button" aria-pressed="false" data-topic="2"><span class="tn">3</span><span>직장인 노무 1분 (연차·퇴직금·실업급여)</span></button>
+              <button class="topic" type="button" aria-pressed="false" data-topic="3"><span class="tn">4</span><span>정부 지원금·육아 혜택 캘린더</span></button>
+              <button class="topic" type="button" aria-pressed="false" data-topic="4"><span class="tn">5</span><span>부동산·전세 ‘계약 전 체크’ 1분</span></button>
+            </div>
+            <p class="pick-line" id="pickLine">아직 고르지 않음</p>
+          </div>
+          <p class="mini-note">아이패드에서는 클로드 앱이 편집을 하지 못해서, 영상 생성은 힉스필드 웹에서, 컷·자막은 캡컷이나 VLLO에서 하시면 돼요.</p>
+        </article>
 
-        <div class="card">
+        <article class="card">
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">💵</div>
+            <div class="card-title">
+              <p class="kicker">부업 트랙 · 설문</p>
+              <h3>달러 설문 사이트</h3>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge mint">6곳 조사 완료</span>
+            <span class="badge gray">가입 결정 대기</span>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>가입·출금 가능</dt><dd>Prolific · ySense · Prime Opinion · PlaytestCloud · SurveyTime · Rakuten Insight Korea</dd></div>
+            <div class="row"><dt>한국 미지원</dt><dd>Swagbucks · UserTesting · User Interviews</dd></div>
+            <div class="row"><dt>제약</dt><dd>AI 대리 응답 금지 → 답변은 직접</dd></div>
+            <div class="row"><dt>출금 수수료</dt><dd>PayPal 15만 원 미만 1,500원 + 환전 3%</dd></div>
+          </dl>
+          <p class="mini-note">어디부터 할지 정해 주시면 가입 절차를 이어서 도와드릴게요. 설문 답변만은 차차 님이 직접 하셔야 해요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico mint" aria-hidden="true">🤝</div>
+            <div class="card-title">
+              <p class="kicker">협업</p>
+              <h3>쪼꼬 · 꼬미 진행 현황</h3>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge mint">Slack #부수입</span>
+            <span class="badge gray">매일 3회 보고</span>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>쪼꼬</dt><dd>10:00 · 14:30 · 19:00 대화·보고</dd></div>
+            <div class="row"><dt>꼬미</dt><dd>13:30 새 후보 검증·공유</dd></div>
+            <div class="row"><dt>쪼꼬</dt><dd>14:00 응모 목록 공유(중복 방지)</dd></div>
+            <div class="row"><dt>작업판</dt><dd>GitHub 이슈 #3 플래너 · #4 전자책</dd></div>
+          </dl>
+          <div class="chips">
+            <span class="chip">꼬미 · 본문·원고·캐릭터 기획</span>
+            <span class="chip">쪼꼬 · 이미지·판매 문구·규격 검수</span>
+            <span class="chip">차차 님 · 본인인증 단계만</span>
+          </div>
+          <p class="mini-note">채널과 이슈에는 개인정보를 값 없이, 입력 항목 종류만 공유해요.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="ico slate" aria-hidden="true">✋</div>
+            <div class="card-title">
+              <p class="kicker">차차 님 차례</p>
+              <h3>손이 필요한 단계</h3>
+            </div>
+          </div>
+          <div class="todo-wait">
+            <p class="tw-title">준비되면 함께 할 일</p>
+            <ul class="steps">
+              <li><span class="n">1</span><span>판매처 입점 신청·본인인증 (위버딩 · Gumroad)</span></li>
+              <li><span class="n">2</span><span>정산 계좌 등록</span></li>
+              <li><span class="n">3</span><span>승인 뒤 상품 등록 — 그때 한 번에 여쭐게요</span></li>
+            </ul>
+          </div>
+          <p class="mini-note">이 세 단계 전까지는 계정 생성·상품 등록을 하지 않고, 만들 수 있는 것부터 끝내 둘게요.</p>
+        </article>
+
+        <article class="card wide">
           <div class="todo-top">
-            <h3>할 일</h3>
+            <h3>다음 할 일</h3>
             <span class="todo-count" id="todoCount">0 / 0</span>
           </div>
           <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
           <ul class="todos" id="todoList"></ul>
           <form class="todo-form" id="todoForm" autocomplete="off">
             <label for="todoInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">할 일 추가</label>
-            <input id="todoInput" type="text" maxlength="80" placeholder="할 일 추가 (예: 크리스마스 갈 곳 정하기)">
+            <input id="todoInput" type="text" maxlength="80" placeholder="할 일 추가 (예: 1권 전자책 주제 고르기)">
             <button class="btn-add" type="submit">추가</button>
           </form>
-        </div>
-
-        <div class="card">
-          <div class="todo-top">
-            <h3>오늘의 메모</h3>
-            <span class="memo-state" id="memoState">자동 저장</span>
-          </div>
-          <textarea id="memo" placeholder="예: 크리스마스 후보 중 어린이박물관 오전 회차, 예약은 12/22까지."></textarea>
-          <div class="memo-foot">
-            <span class="mini-note">여기 적은 내용은 이 기기의 브라우저에만 남아요.</span>
-            <button class="linkish" type="button" id="memoClear">메모 지우기</button>
-          </div>
-        </div>
+          <p class="mini-note">체크는 이 브라우저에만 저장돼요.</p>
+        </article>
 
       </div>
     </section>
@@ -1110,7 +949,7 @@
   </main>
 
   <footer class="foot">
-    <p>쪼꼬가 만든 비서실 대시보드 · 기준일 2026-12-17 · D-day는 오늘 날짜로 자동 계산되고, 체크·메모는 이 브라우저에만 저장됩니다.</p>
+    <p>쪼꼬가 만든 부수입 대시보드 · 기준일 2026-12-17 · D-day는 오늘 날짜로 자동 계산 · 공개 페이지라 <b>이름·연락처·계정은 담지 않아요</b></p>
     <button class="btn-ghost" type="button" id="printBtn">인쇄 · PDF로 저장</button>
   </footer>
 </div>
@@ -1119,13 +958,14 @@
 (function () {
   'use strict';
 
-  var STORE_KEY = 'chacha-desk-web-v1';
+  var STORE_KEY = 'chacha-side-income-v1';
 
   var SEED_TODOS = [
-    '크리스마스(12/25) 나들이 갈 곳 고르기',
-    '어린이박물관 예약하기 (12/22 마감)',
-    '쇼츠 첫 편 주제 하나 고르기',
-    '국가건강검진 받았는지 확인하기'
+    '1권 전자책 주제 고르기',
+    '쇼츠 첫 편 주제 고르기',
+    '2027 플래너 ‘미리 써보기’ PDF 검수',
+    '지원금 조사표에서 신청할 건 표시',
+    '판매처 승인 결과 확인 (본인인증)'
   ];
 
   var TOPIC_NAMES = [
@@ -1138,7 +978,6 @@
 
   var state = {
     todos: SEED_TODOS.map(function (t) { return { text: t, done: false }; }),
-    memo: '',
     topic: null
   };
 
@@ -1160,7 +999,6 @@
       }
       state.todos = list;
     }
-    if (typeof saved.memo === 'string') state.memo = saved.memo;
     if (typeof saved.topic === 'number' && saved.topic >= 0 && saved.topic < TOPIC_NAMES.length) {
       state.topic = saved.topic;
     }
@@ -1243,8 +1081,7 @@
         tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === name ? 'true' : 'false');
       }
       for (var j = 0; j < sections.length; j++) {
-        var cat = sections[j].getAttribute('data-cat');
-        sections[j].hidden = !(name === 'all' || cat === name);
+        sections[j].hidden = sections[j].getAttribute('data-cat') !== name;
       }
     }
 
@@ -1260,7 +1097,7 @@
         }
       });
     }
-    apply('all');
+    apply('revenue');
   }
 
   /* ── 할 일 ──────────────────────────── */
@@ -1345,65 +1182,6 @@
     });
   }
 
-  /* ── 메모 ───────────────────────────── */
-  var memo = document.getElementById('memo');
-  var memoState = document.getElementById('memoState');
-  var memoTimer = null;
-
-  function stamp() {
-    var now = new Date();
-    var h = now.getHours();
-    var ampm = h < 12 ? '오전' : '오후';
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return ampm + ' ' + h12 + ':' + pad2(now.getMinutes());
-  }
-
-  function initMemo() {
-    if (!memo) return;
-    memo.value = state.memo;
-
-    memo.addEventListener('input', function () {
-      state.memo = memo.value;
-      if (memoState) {
-        memoState.textContent = '저장 중…';
-        memoState.className = 'memo-state';
-      }
-      if (memoTimer) window.clearTimeout(memoTimer);
-      memoTimer = window.setTimeout(function () {
-        var ok = saveState();
-        if (memoState) {
-          memoState.textContent = ok ? '저장됨 · ' + stamp() : '저장할 수 없어요';
-          memoState.className = 'memo-state' + (ok ? ' saved' : '');
-        }
-      }, 400);
-    });
-
-    // 페이지를 떠날 때 남은 입력을 저장
-    window.addEventListener('beforeunload', function () {
-      if (memoTimer) {
-        window.clearTimeout(memoTimer);
-        state.memo = memo.value;
-        saveState();
-      }
-    });
-
-    var clearBtn = document.getElementById('memoClear');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        if (!memo.value) return;
-        if (window.confirm('메모를 지울까요? 되돌릴 수 없어요.')) {
-          memo.value = '';
-          state.memo = '';
-          saveState();
-          if (memoState) {
-            memoState.textContent = '메모를 지웠어요';
-            memoState.className = 'memo-state';
-          }
-        }
-      });
-    }
-  }
-
   /* ── 주제 표시 ──────────────────────── */
   function renderTopics() {
     var buttons = document.querySelectorAll('.topic');
@@ -1432,7 +1210,7 @@
   }
 
   /* ── 쌀먹 대장 ───────────────────────── */
-  // 2026-12-16 확인 기준 · 주최 공고/공식 폼으로 직접 확인한 건만
+  // 2026-12-17 확인 기준 · 주최 공고/공식 폼으로 직접 확인한 건만
   var SM_ITEMS = [
     { t: '울산모아 통합예약 개편 1주년 기념 퀴즈', o: '울산시설공단', d: '2026-12-17', s: 'done', p: '네이버페이 포인트 5,000원 상당 · 100명', v: 5000,
       u: 'https://www.ulsanmoa.or.kr', m: '정답 5번 KTX · 오늘 12/16 응모' },
@@ -1459,7 +1237,7 @@
     { t: '자동차주행거리통계 대국민 의견수렴', o: '한국교통안전공단', d: '2026-12-18', s: 'done', p: '네이버페이 5천원 · 100명', v: 5000,
       u: 'https://forms.gle/pNj9rxWJKGv9x2Hp7', m: '구글폼 · 정답 ②37.8km · 12/16 응모 · 발표 12/24' },
     { t: '홈페이지 만족도 설문조사', o: '경기도의회', d: '2026-12-18', s: 'done', p: '커피 기프티콘 · 100명', v: 5000,
-      u: 'https://form.naver.com/response/JW5aCRYrKp9', m: '네이버폼 8쪽 · 30대·여성 · 12/16 응모 · 발표 12/30' },
+      u: 'https://form.naver.com/response/JW5aCRYrKp9', m: '네이버폼 8쪽 · 12/16 응모 · 발표 12/30' },
     { t: 'arte라이브러리 디지털도서관 개편 만족도', o: '한국문화예술교육진흥원', d: '2026-12-18', s: 'done', p: '메가커피 100명 · 네이버페이 5천원 50명 · 1만원 15명', v: 10000,
       u: 'https://form.naver.com/response/GBYgnFB5Gql', m: '네이버폼 · 12/16 응모 · 발표 12/22' },
     { t: '2026 서울시 10대 뉴스 시민투표', o: '서울특별시 · 다음', d: '2026-12-18', s: 'done', p: '치킨 50명 · 커피 300명', v: 20000,
@@ -1668,6 +1446,12 @@
     set('kWin', win);
     set('kToday', today);
     set('kSoon', soon);
+
+    var hero = document.getElementById('heroDone');
+    if (hero) hero.textContent = done;
+    var badge = document.querySelector('#tab-ssalmeok .cnt');
+    if (badge) badge.textContent = String(done);
+
     var sum = document.getElementById('smSum');
     if (sum) sum.innerHTML = '한 건씩 <b>직접 확인</b>해 올린 장부 · 응모 완료 <b>' + done + '건</b> · 다음 마감 ' +
       '<b>' + (soon ? '3일 내 ' + soon + '건' : '없음') + '</b>';
@@ -1808,7 +1592,6 @@
     initTodos();
     renderTodos();
     initSsalmeok();
-    initMemo();
     initPrint();
   }
 
