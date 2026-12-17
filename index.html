@@ -419,7 +419,7 @@
   .sm-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
   @media (min-width:700px){ .sm-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} }
   .sm-kpis.rev-kpis{margin-bottom:0}
-  @media (min-width:700px){ .sm-kpis.rev-kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (min-width:700px){ .sm-kpis.rev-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
   .sm-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px 11px}
   .sm-kpi .l{font-size:10.5px;font-weight:650;color:var(--muted)}
   .sm-kpi .v{font-size:clamp(17px,3vw,21px);font-weight:800;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -571,8 +571,8 @@
     <div class="kpis">
       <div class="kpi rev">
         <p class="k-label">확인된 수익</p>
-        <p class="k-value">8,384<span class="unit">원</span></p>
-        <p class="k-note">리뷰·포인트 적립 확인분 · 12/17</p>
+        <p class="k-value">0<span class="unit">원</span></p>
+        <p class="k-note">경품·상품·지원금 모두 확인 전 · 12/17</p>
       </div>
       <div class="kpi">
         <p class="k-label">쌀먹 응모 완료</p>
@@ -602,7 +602,7 @@
     <button class="tab" role="tab" id="tab-now" aria-selected="false" data-tab="now">지금 할 일<span class="cnt">4</span></button>
     <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-tab="routine">정기 루틴<span class="cnt">3</span></button>
     <button class="tab" role="tab" id="tab-ssalmeok" aria-selected="false" data-tab="ssalmeok">🎁 쌀먹 대장<span class="cnt">38</span></button>
-    <button class="tab" role="tab" id="tab-revenue" aria-selected="false" data-tab="revenue" aria-controls="sec-revenue">💰 수익 현황<span class="cnt">8,384원</span></button>
+    <button class="tab" role="tab" id="tab-revenue" aria-selected="false" data-tab="revenue" aria-controls="sec-revenue">💰 수익 현황<span class="cnt">0원</span></button>
     <button class="tab" role="tab" id="tab-assets" aria-selected="false" data-tab="assets">작업 기록<span class="cnt">4</span></button>
   </nav>
 
@@ -836,32 +836,27 @@
       <div class="sec-head">
         <span class="sec-kicker">Money in</span>
         <h2 id="h-revenue">💰 수익 현황</h2>
-        <span class="hint">적립·입금이 확인된 금액만 셉니다</span>
+        <span class="hint">당첨·판매·입금이 확인된 금액만 셉니다</span>
       </div>
 
       <div class="rev-hero">
         <div>
           <p class="k-label">확인된 누적 수익</p>
-          <p class="amt">8,384<small>원</small></p>
-          <p class="formula">리뷰 적립 6,900원 + 포인트 적립 1,484원 · 지출 0원</p>
-          <div class="rev-bar" aria-hidden="true"><i class="a" style="width:82.3%"></i><i class="b" style="width:17.7%"></i></div>
-          <p class="rev-legend">
-            <span><i class="dotc" style="background:#E86A92"></i>리뷰 적립 6,900원</span>
-            <span><i class="dotc" style="background:#3F8F6B"></i>포인트 적립 1,484원</span>
-          </p>
+          <p class="amt">0<small>원</small></p>
+          <p class="formula">경품 당첨 0원 + 디지털 상품 0원 + 지원금·기타 0원 · 지출 0원</p>
+          <p class="rev-legend">아직 확정된 수익이 없어요 · 첫 당첨 발표 12/21</p>
         </div>
         <div>
           <dl class="rows">
-            <div class="row"><dt>매출 (확인분)</dt><dd>8,384원</dd></div>
+            <div class="row"><dt>매출 (확인분)</dt><dd>0원</dd></div>
             <div class="row"><dt>지출</dt><dd>0원</dd></div>
-            <div class="row"><dt>순수익</dt><dd>8,384원</dd></div>
+            <div class="row"><dt>순수익</dt><dd>0원</dd></div>
             <div class="row"><dt>아직 못 받은 건</dt><dd>경품 38건 · 발표 대기</dd></div>
           </dl>
         </div>
       </div>
 
       <div class="sm-kpis rev-kpis">
-        <div class="sm-kpi"><p class="l">리뷰·포인트 적립</p><p class="v">8,384<small>원</small></p><p class="n">입금 확인분 · 최근 12/16</p></div>
         <div class="sm-kpi"><p class="l">경품 당첨</p><p class="v">0<small>원</small></p><p class="n">응모 38건 · 발표 대기</p></div>
         <div class="sm-kpi"><p class="l">디지털 상품</p><p class="v">0<small>원</small></p><p class="n">제작 준비 중</p></div>
         <div class="sm-kpi"><p class="l">지원금·기타</p><p class="v">0<small>원</small></p><p class="n">조사 중</p></div>
@@ -871,51 +866,9 @@
 
         <article class="card">
           <div class="card-head">
-            <div class="ico mint" aria-hidden="true">🛍️</div>
-            <div class="card-title">
-              <p class="kicker">① 쇼핑몰 리뷰 적립</p>
-              <h3>네이버페이 리뷰 적립</h3>
-            </div>
-          </div>
-          <p class="rev-money">6,900<small>원</small></p>
-          <div class="badges">
-            <span class="badge mint">입금 확인</span>
-            <span class="badge gray">최근 2026-12-16</span>
-          </div>
-          <div>
-            <div class="rev-line"><span>11/15 리뷰 21건</span><b>2,000원</b></div>
-            <div class="rev-line"><span>11/28 리뷰 5건</span><b>3,450원</b></div>
-            <div class="rev-line"><span>12/16 리뷰 12건</span><b>1,450원</b></div>
-            <div class="rev-line"><span>쿠팡 리뷰 127건</span><b>적립 없음</b></div>
-          </div>
-          <p class="mini-note">구매확정이 끝난 적립 대상 건만 써서 받은 포인트예요. 쿠팡은 리뷰마다 적립금이 붙는 구조가 아니에요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="ico slate" aria-hidden="true">🪙</div>
-            <div class="card-title">
-              <p class="kicker">② 포인트 뽑기·클릭 적립</p>
-              <h3>네이버페이 포인트</h3>
-            </div>
-          </div>
-          <p class="rev-money">1,484<small>원</small></p>
-          <div class="badges">
-            <span class="badge warn">지금은 멈춤</span>
-            <span class="badge gray">최근 2026-12-01</span>
-          </div>
-          <div>
-            <div class="rev-line"><span>12/01 뽑기·클릭 적립</span><b>1,484원</b></div>
-            <div class="rev-line"><span>12/16 참여 중단</span><b>변동 없음</b></div>
-          </div>
-          <p class="mini-note">포인트탭이 AI·자동화 참여를 금지한다고 안내해서 12/16부터 한 건도 누르지 않았어요. 그래서 더 늘지 않는 금액이에요.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
             <div class="ico" aria-hidden="true">🎁</div>
             <div class="card-title">
-              <p class="kicker">③ 무료 경품·퀴즈</p>
+              <p class="kicker">① 무료 경품·퀴즈</p>
               <h3>당첨 확정 금액</h3>
             </div>
           </div>
@@ -936,7 +889,7 @@
           <div class="card-head">
             <div class="ico mint" aria-hidden="true">🗓️</div>
             <div class="card-title">
-              <p class="kicker">④ 디지털 상품</p>
+              <p class="kicker">② 디지털 상품</p>
               <h3>캘린더 · 전자책 · 이모티콘</h3>
             </div>
           </div>
@@ -957,7 +910,7 @@
           <div class="card-head">
             <div class="ico slate" aria-hidden="true">🏷️</div>
             <div class="card-title">
-              <p class="kicker">⑤ 지원금 · 기타</p>
+              <p class="kicker">③ 지원금 · 기타</p>
               <h3>지원금 · 설문 수익</h3>
             </div>
           </div>
