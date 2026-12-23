@@ -136,6 +136,44 @@
   .k-value .unit{font-size:12.5px;font-weight:650;color:var(--muted);margin-left:1px}
   .k-note{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
 
+  /* ── 핵심 수익 허브 ───────────────────── */
+  .hub{
+    margin-top:14px;
+    background:linear-gradient(135deg,#FFF5F8 0%,#FFFBF5 58%,#F3FAF5 100%);
+    border:1px solid #F6DCE6;
+    border-radius:var(--r-lg);
+    padding:16px 17px 15px;
+    box-shadow:var(--shadow-soft);
+  }
+  @media (min-width:760px){ .hub{padding:20px 22px 18px} }
+  .hub-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .hub-kicker{
+    font-size:10.5px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--pink-deep);
+  }
+  .hub-top h2{
+    font-size:clamp(16px,3.2vw,20px);font-weight:800;
+    letter-spacing:-0.02em;line-height:1.3;
+  }
+  .hub-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px}
+  .hub-node{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12px;font-weight:700;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:7px 11px;line-height:1.3;
+  }
+  .hub-node.core{
+    background:linear-gradient(135deg,var(--pink) 0%,var(--coral) 100%);
+    color:#fff;border-color:transparent;
+    font-size:13px;padding:8px 14px;
+    box-shadow:0 6px 14px -9px rgba(232,106,146,.9);
+  }
+  .hub-arrow{color:var(--muted);font-size:12px;font-weight:800}
+  .hub-quote{
+    margin-top:10px;font-size:12px;color:var(--ink-soft);line-height:1.55;
+    padding-left:10px;border-left:3px solid #F6DCE6;
+  }
+
   /* ── 탭 ───────────────────────────────── */
   .tabs{
     position:sticky;top:8px;z-index:20;
@@ -535,11 +573,31 @@
       </div>
       <div class="kpi">
         <p class="k-label">판매 등록</p>
-        <p class="k-value">0<span class="unit">건</span></p>
-        <p class="k-note">위버딩·Gumroad 승인 · LINE 승인 완료 · 판매 개시 대기</p>
+        <p class="k-value">1<span class="unit">건</span></p>
+        <p class="k-note">LINE 1탄 판매 중 · 위버딩·Gumroad 승인 대기</p>
       </div>
     </div>
   </header>
+
+  <!-- 핵심 수익 허브 -->
+  <section class="hub" aria-labelledby="h-hub">
+    <div class="hub-top">
+      <span class="hub-kicker">Core Hub · 핵심 수익 구조</span>
+      <h2 id="h-hub">유튜브 중심 멀티채널 연동</h2>
+      <span class="badge mint">차차 님 확정 방향 · 2026-12-23</span>
+    </div>
+    <div class="hub-flow" role="group" aria-label="유튜브 중심 연동 채널">
+      <span class="hub-node core">▶ 유튜브 · 중심 (본편 · 쇼츠)</span>
+      <span class="hub-arrow" aria-hidden="true">→</span>
+      <span class="hub-node">🛒 쿠팡파트너스(쿠파스)</span>
+      <span class="hub-node">🛍️ 네이버 쇼핑커넥트</span>
+      <span class="hub-node">🎞️ 네이버 클립</span>
+      <span class="hub-node">🧵 스레드(Threads)</span>
+    </div>
+    <p class="desc" style="margin-top:11px">유튜브 한 편을 만들면 <b>네이버 클립 · 스레드</b>로 재가공·확산하고, <b>쿠팡파트너스(쿠파스) · 네이버 쇼핑커넥트</b> 링크를 연동하는 <b>원소스 멀티유즈</b> 구조예요. 기존 4개 트랙(플래너 · 지원금 · 전자책 · 이모티콘)과 병행해요.</p>
+    <p class="hub-quote">차차 님: “내 부수입의 핵심은 사실 유튜브야. 거기에서 쿠파스·쇼핑커넥트·네이버 클립·스레드를 모두 연동할 거야.”</p>
+    <p class="mini-note" style="margin-top:7px">채널 주제 · 첫 영상 제작 · 제휴 링크 등록은 아직 기획·준비 단계예요. 쇼츠 첫 편 주제 후보는 <b>🛠️ 부수입 파이프라인</b>의 ‘유튜브 쇼츠 부업’ 카드에 있어요.</p>
+  </section>
 
   <nav class="tabs" role="tablist" aria-label="부수입 항목 보기">
     <button class="tab" role="tab" id="tab-revenue" aria-selected="true" aria-controls="sec-revenue" data-tab="revenue">💰 수익 현황<span class="cnt">0원</span></button>
@@ -580,7 +638,7 @@
 
       <div class="sm-kpis rev-kpis">
         <div class="sm-kpi"><p class="l">경품 당첨</p><p class="v">0<small>원</small></p><p class="n">응모 99건 · 발표 대기</p></div>
-        <div class="sm-kpi"><p class="l">디지털 상품</p><p class="v">0<small>원</small></p><p class="n">제작 준비 중</p></div>
+        <div class="sm-kpi"><p class="l">디지털 상품</p><p class="v">0<small>원</small></p><p class="n">이모티콘 1탄 판매 중 · 정산 전</p></div>
         <div class="sm-kpi"><p class="l">지원금·기타</p><p class="v">0<small>원</small></p><p class="n">조사 중</p></div>
       </div>
 
@@ -617,13 +675,13 @@
           </div>
           <p class="rev-money zero">0<small>원</small></p>
           <div class="badges">
-            <span class="badge mint">제작 착수</span>
+            <span class="badge mint">이모티콘 판매 중</span>
             <span class="badge gray">최근 2026-12-23</span>
           </div>
           <div>
-            <div class="rev-line"><span>판매 등록</span><b>0건</b></div>
+            <div class="rev-line"><span>판매 등록</span><b>1건</b></div>
             <div class="rev-line"><span>첫 상품</span><b>2027 캘린더·플래너 PDF</b></div>
-            <div class="rev-line"><span>지금 단계</span><b>플래너 PDF 제작 · 이모티콘 승인 완료(Release 대기)</b></div>
+            <div class="rev-line"><span>지금 단계</span><b>플래너 PDF 제작 · 라인 이모티콘 1탄 판매 중(2026-12-23 개시)</b></div>
           </div>
           <p class="mini-note">판매처 입점·정산 계좌는 본인인증이 필요해서 차차 님 손이 필요한 단계예요. 그때 한 번만 여쭐게요.</p>
         </article>
@@ -733,7 +791,7 @@
         <div class="sm-kpi"><p class="l">2027 캘린더·플래너</p><p class="v">제작 착수</p><p class="n">판매용 PDF · 미리보기</p></div>
         <div class="sm-kpi"><p class="l">지원금 전수 조사</p><p class="v">1차 조사</p><p class="n">공개 조건 기준</p></div>
         <div class="sm-kpi"><p class="l">AI 전자책 시리즈</p><p class="v">1권 기획</p><p class="n">2·3권 목차 초안</p></div>
-        <div class="sm-kpi"><p class="l">라인 이모티콘</p><p class="v">승인 완료</p><p class="n">1탄 24종 · 판매 개시 대기</p></div>
+        <div class="sm-kpi"><p class="l">라인 이모티콘</p><p class="v">판매 중</p><p class="n">1탄 24종 · 2026-12-23 개시</p></div>
       </div>
 
       <div class="grid" style="margin-top:10px">
@@ -821,26 +879,26 @@
             </div>
           </div>
           <div class="badges">
-            <span class="badge mint">1탄 승인 완료 · Approved · 판매 개시 대기</span>
+            <span class="badge mint">1탄 판매 중 · Released</span>
             <span class="badge gray">2탄 시안 기획 중</span>
           </div>
           <dl class="rows">
             <div class="row"><dt>1탄</dt><dd>2027 정미년 코랄 아기양(2027 Coral Baby Sheep) 24종 · 스티커 ID <b>50347544</b></dd></div>
-            <div class="row"><dt>1탄 상태</dt><dd><b>2026-12-23 승인 완료(Approved)</b> · 판매 개시(Release) 버튼 대기 · 전 지역 판매 · 가격 1,900원+</dd></div>
-            <div class="row"><dt>판매 페이지</dt><dd><a href="https://line.me/S/sticker/38930547" target="_blank" rel="noopener noreferrer">line.me/S/sticker/38930547</a> — 판매 개시(Release) 뒤 열림</dd></div>
+            <div class="row"><dt>1탄 상태</dt><dd><b>2026-12-23 판매 개시(Release) 완료</b> · 전 지역 판매 · 가격 1,900원+ (스토어 표시 US$1.69) · 스토어 게시 확인</dd></div>
+            <div class="row"><dt>판매 페이지</dt><dd><a href="https://line.me/S/sticker/38930547" target="_blank" rel="noopener noreferrer">line.me/S/sticker/38930547</a> — 스토어 게시 확인(2026-12-23)</dd></div>
             <div class="row"><dt>작가 페이지</dt><dd><a href="https://line.me/S/shop/sticker/author/6916015" target="_blank" rel="noopener noreferrer">line.me/S/shop/sticker/author/6916015</a></dd></div>
             <div class="row"><dt>수익·표기</dt><dd>유통 수수료 30% 공제 후 50% 배분 · AI 사용 표기(AI was used) 완료</dd></div>
-            <div class="row"><dt>다음 단계</dt><dd>LINE 크리에이터스 MY PAGE에서 초록색 <b>Release</b> 버튼 눌러 판매 개시 · 정산 계좌(Transfer Information) 등록</dd></div>
+            <div class="row"><dt>다음 단계</dt><dd>정산 계좌(Transfer Information) 등록 · 판매 추이 확인과 홍보(네이버 클립·스레드 연동)</dd></div>
             <div class="row"><dt>네이버 OGQ</dt><dd>원격 로그인 차단으로 차차 님 직접 ZIP 업로드 대기</dd></div>
             <div class="row"><dt>2탄</dt><dd>아기양 일상편 — 꼬미 · 다쯔 · 쪼꼬 3컷 시안·구도 기획 진행 중</dd></div>
           </dl>
           <div class="chips">
             <span class="chip">1탄 · 24종 · 심사 제출 2026-12-19</span>
             <span class="chip">1탄 · 승인 2026-12-23</span>
+            <span class="chip">1탄 · 판매 개시 2026-12-23</span>
             <span class="chip">2탄 · 일상편 3컷</span>
-            <span class="chip">Release 버튼 대기</span>
           </div>
-          <p class="mini-note">1탄은 2026-12-23 승인(Approved)을 받아 판매 개시(Release) 버튼만 남았어요. Release를 누르면 판매 페이지가 열리고, 정산 계좌 등록도 함께 하면 돼요. 2탄 일상편은 꼬미·다쯔·쪼꼬가 3컷 시안과 구도를 맞추는 중이에요.</p>
+          <p class="mini-note">1탄은 2026-12-23 판매 개시(Release)를 눌러 판매 중이고, 스토어 페이지 게시도 확인했어요. 이제 정산 계좌(Transfer Information)를 등록하고 판매 추이를 지켜봐요. 2탄 일상편은 꼬미·다쯔·쪼꼬가 3컷 시안과 구도를 맞추는 중이에요.</p>
         </article>
 
         <article class="card">
@@ -958,9 +1016,8 @@
             <p class="tw-title">준비되면 함께 할 일</p>
             <ul class="steps">
               <li><span class="n">1</span><span>판매처 입점 신청·본인인증 (위버딩 · Gumroad)</span></li>
-              <li><span class="n">2</span><span>라인 이모티콘 1탄 판매 개시 — LINE 크리에이터스 MY PAGE에서 초록색 Release 버튼 누르기</span></li>
-              <li><span class="n">3</span><span>정산 계좌 등록 — LINE 크리에이터스 Transfer Information 포함</span></li>
-              <li><span class="n">4</span><span>네이버 OGQ 이모티콘 ZIP 직접 업로드 (원격 로그인 차단)</span></li>
+              <li><span class="n">2</span><span>정산 계좌 등록 — LINE 크리에이터스 Transfer Information 포함</span></li>
+              <li><span class="n">3</span><span>네이버 OGQ 이모티콘 ZIP 직접 업로드 (원격 로그인 차단)</span></li>
             </ul>
           </div>
           <p class="mini-note">이 단계 전까지는 계정 생성·상품 등록을 하지 않고, 만들 수 있는 것부터 끝내 둘게요.</p>
